@@ -1,18 +1,6 @@
-// ══════════════════════════════════════════════════════════════════════════════
-// ██  DEMO CONFIG — MUST UPDATE EVERY TIME NGROK RESTARTS  ████████████████████
-// ══════════════════════════════════════════════════════════════════════════════
-// Set this to your current ngrok HTTPS URL (no trailing slash).
-// After restarting ngrok, paste the new URL here and hard-refresh the browser.
-// If this URL is wrong/stale, ALL API calls (login, posts, GIF picker) will fail.
-//
-// How to find your ngrok URL:
-//   • Run: ngrok http 3000
-//   • Copy the "Forwarding" https line, e.g. https://xxxx.ngrok-free.app
-//   • Paste it below (replace the existing value)
-//
+// The static frontend (Vercel) cannot share an origin with the API, so the hosted backend URL is set here.
 window.GAMERSHUB_API_BASE =
-  "https://retriever-unwashed-reseller.ngrok-free.dev";
-// ══════════════════════════════════════════════════════════════════════════════
+  "https://gamershub-api.onrender.com";
 
 (() => {
   const AUTH_STATE_SCRIPT_SRC = document.currentScript?.src || "";

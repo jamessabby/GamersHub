@@ -7,7 +7,7 @@
   "use strict";
 
   const DEFAULT_REMOTE_API_BASE =
-    "https://retriever-unwashed-reseller.ngrok-free.dev";
+    "https://gamershub-api.onrender.com";
   const API_BASE = resolveApiBase();
   const API = `${API_BASE}/api`;
   const API_HEADERS = API_BASE.includes("ngrok-free")
