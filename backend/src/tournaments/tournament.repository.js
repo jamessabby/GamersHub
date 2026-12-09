@@ -1,6 +1,6 @@
 const { sql, pool, poolConnect } = require("../config/db.tournament");
 
-async function  listTournaments() {
+async function listTournaments() {
   await poolConnect;
 
   const result = await pool.request().query(`
