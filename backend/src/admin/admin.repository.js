@@ -49,33 +49,33 @@ async function getAnalyticsCounts() {
     feedPool.request().query(`
       SELECT COUNT(*) AS total
       FROM dbo.POST postRow
-      INNER JOIN GAMERSHUB_AUTH.dbo.USERS author
+      INNER JOIN dbo.USERS author
         ON author.USERID = postRow.USER_ID
     `),
     feedPool.request().query(`
       SELECT COUNT(*) AS total
       FROM dbo.STREAM streamRow
-      INNER JOIN GAMERSHUB_AUTH.dbo.USERS author
+      INNER JOIN dbo.USERS author
         ON author.USERID = streamRow.USER_ID
     `),
     reactionPool.request().query(`
       SELECT COUNT(*) AS total
       FROM dbo.POST_REACTION reactionRow
-      INNER JOIN GAMERSHUB_AUTH.dbo.USERS reactingUser
+      INNER JOIN dbo.USERS reactingUser
         ON reactingUser.USERID = reactionRow.USER_ID
-      INNER JOIN GAMERSHUB_FEED.dbo.POST postRow
+      INNER JOIN dbo.POST postRow
         ON postRow.POST_ID = reactionRow.POST_ID
-      INNER JOIN GAMERSHUB_AUTH.dbo.USERS postAuthor
+      INNER JOIN dbo.USERS postAuthor
         ON postAuthor.USERID = postRow.USER_ID
     `),
     reactionPool.request().query(`
       SELECT COUNT(*) AS total
       FROM dbo.POST_COMMENT commentRow
-      INNER JOIN GAMERSHUB_AUTH.dbo.USERS commentingUser
+      INNER JOIN dbo.USERS commentingUser
         ON commentingUser.USERID = commentRow.USER_ID
-      INNER JOIN GAMERSHUB_FEED.dbo.POST postRow
+      INNER JOIN dbo.POST postRow
         ON postRow.POST_ID = commentRow.POST_ID
-      INNER JOIN GAMERSHUB_AUTH.dbo.USERS postAuthor
+      INNER JOIN dbo.USERS postAuthor
         ON postAuthor.USERID = postRow.USER_ID
     `),
     tournamentPool.request().query("SELECT COUNT(*) AS total FROM dbo.TOURNAMENT"),

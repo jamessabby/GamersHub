@@ -1,6 +1,6 @@
 const { sql, pool, poolConnect } = require("../config/db.tournament");
 
-async function listTournaments() {
+async function  listTournaments() {
   await poolConnect;
 
   const result = await pool.request().query(`
@@ -733,13 +733,13 @@ async function createRegistrationParticipants(registrationId, usernames) {
     const username = String(raw || "").trim();
     if (!username) continue;
 
-    // Resolve userId from GAMERSHUB_AUTH on the same instance (cross-DB)
+    // Resolve userId from USERS; usernames with no account are kept with a NULL userId
     const lookupResult = await pool
       .request()
       .input("username", sql.NVarChar(100), username)
       .query(`
         SELECT USERID AS userId
-        FROM GAMERSHUB_AUTH.dbo.USERS
+        FROM dbo.USERS
         WHERE LOWER(USERNAME) = LOWER(@username)
       `);
     const userId = lookupResult.recordset[0]?.userId || null;

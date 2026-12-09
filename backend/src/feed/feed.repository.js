@@ -118,7 +118,7 @@ async function listFeedForUser({ viewerUserId, limit = 20 } = {}) {
                WHEN f.USERA_ID = @viewerUserId THEN f.USERB_ID
                ELSE f.USERA_ID
              END
-           FROM GAMERSHUB_USER.dbo.FRIENDS f
+           FROM dbo.FRIENDS f
            WHERE (f.USERA_ID = @viewerUserId OR f.USERB_ID = @viewerUserId)
              AND f.STATUS = 'accepted'
          )

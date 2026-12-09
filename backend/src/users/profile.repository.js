@@ -84,7 +84,7 @@ async function searchProfiles({ query, excludeUserId, limit = 8 }) {
           ELSE ''
         END AS matchValue
       FROM dbo.USER_PROFILE p
-      INNER JOIN GAMERSHUB_AUTH.dbo.USERS u
+      INNER JOIN dbo.USERS u
         ON u.USERID = p.USERID
       WHERE p.USERID <> @excludeUserId
         AND u.IS_ACTIVE = 1

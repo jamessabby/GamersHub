@@ -21,7 +21,13 @@ router.post(
 
     const rawBody = req.body.toString("utf8");
 
-    if (secrets.length && !secrets.some((secret) => verifyWebhookSignature(rawBody, sig, secret))) {
+    // Fail closed: with no secret configured an unsigned request could mark any registration as paid.
+    if (!secrets.length) {
+      console.error("PayMongo webhook rejected: set PAYMONGO_WEBHOOK_SECRET in backend/.env.");
+      return res.status(503).json({ message: "Webhook secret is not configured." });
+    }
+
+    if (!secrets.some((secret) => verifyWebhookSignature(rawBody, sig, secret))) {
       console.warn("PayMongo webhook: signature mismatch.");
       return res.status(401).json({ message: "Invalid webhook signature." });
     }

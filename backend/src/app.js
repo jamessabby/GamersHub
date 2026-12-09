@@ -3,7 +3,8 @@ require("dotenv").config({ path: path.resolve(__dirname, "..", ".env"), override
 
 const express = require("express");
 const app = express();
-const port = 3000;
+// Hosts such as Render assign the port through the environment.
+const port = Number(process.env.PORT) || 3000;
 
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
@@ -23,6 +24,8 @@ app.use("/api/webhook", webhookRoutes);
 app.use(express.json({ limit: "25mb" }));
 app.use(express.urlencoded({ extended: true, limit: "25mb" }));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+// Demo team banners live outside uploads/ because that folder is gitignored.
+app.use("/seed-assets", express.static(path.join(__dirname, "..", "seed-assets")));
 app.use("/api/auth", require("./auth/auth.routes"));
 app.use("/api/users", require("./users/user.routes"));
 app.use("/api/feed", require("./feed/feed.routes"));
