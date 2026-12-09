@@ -157,7 +157,11 @@ function isSmtpConfigured() {
 
 async function getTransporter() {
   if (!transporterPromise) {
-    transporterPromise = createTransporter();
+    // Drop a failed attempt so the next request retries instead of reusing the rejection until restart.
+    transporterPromise = createTransporter().catch((error) => {
+      transporterPromise = null;
+      throw error;
+    });
   }
 
   return transporterPromise;
@@ -168,6 +172,8 @@ async function createTransporter() {
   const transportOptions = SMTP_SERVICE
     ? {
         service: SMTP_SERVICE,
+        // Render has no IPv6 route, and Gmail resolves to IPv6 first (ENETUNREACH).
+        family: 4,
         auth: {
           user: SMTP_USER,
           pass: SMTP_PASS,
