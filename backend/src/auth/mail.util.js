@@ -9,7 +9,31 @@ const SMTP_PASS = (process.env.SMTP_PASS || "").trim();
 const SMTP_FROM = (process.env.SMTP_FROM || SMTP_USER || "").trim();
 const SMTP_SERVICE = (process.env.SMTP_SERVICE || "").trim();
 
+const BREVO_API_KEY = (process.env.BREVO_API_KEY || "").trim();
+
 let transporterPromise = null;
+
+function parseSender(from) {
+  const match = /^(.*)<(.+)>$/.exec(from.trim());
+  if (!match) return { email: from.trim() };
+  return { name: match[1].trim().replace(/^"|"$/g, "") || undefined, email: match[2].trim() };
+}
+
+// Render's free tier blocks outbound SMTP ports, so with an API key mail goes over HTTPS (port 443) instead.
+const brevoTransport = {
+  async sendMail({ from, to, subject, text, html }) {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ sender: parseSender(from), to: [{ email: to }], subject, textContent: text, htmlContent: html }),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(`Brevo send failed (${response.status}): ${body.message || "unknown error"}`);
+    }
+    return { messageId: body.messageId };
+  },
+};
 
 async function sendMfaCodeEmail({ to, username, code, expiresInMinutes }) {
   if (!to) {
@@ -152,10 +176,11 @@ async function sendRegistrationRejectionEmail({ to, teamName, tournamentTitle, r
 }
 
 function isSmtpConfigured() {
-  return Boolean(SMTP_FROM && SMTP_USER && SMTP_PASS && (SMTP_SERVICE || SMTP_HOST));
+  return Boolean(BREVO_API_KEY && SMTP_FROM) || Boolean(SMTP_FROM && SMTP_USER && SMTP_PASS && (SMTP_SERVICE || SMTP_HOST));
 }
 
 async function getTransporter() {
+  if (BREVO_API_KEY) return brevoTransport;
   if (!transporterPromise) {
     // Drop a failed attempt so the next request retries instead of reusing the rejection until restart.
     transporterPromise = createTransporter().catch((error) => {
