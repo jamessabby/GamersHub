@@ -10,6 +10,8 @@ const { sql, pool, poolConnect } = require("../src/config/db");
 
 const SCHOOL = "De La Salle University - Dasmarinas";
 const BANNER_DIR = "/seed-assets/teams";
+// Stream thumbnails are used by the static frontend as-is, so they need the backend origin, not a bare path.
+const ASSET_ORIGIN = process.env.PUBLIC_API_URL || "https://gamershub-api.onrender.com";
 
 // Fixed seed so a re-seed after a table reset produces the same feed.
 function mulberry32(seed) {
@@ -348,7 +350,7 @@ async function main() {
         INSERT INTO dbo.STREAM (USER_ID, STREAM_TITLE, GAME_NAME, STREAM_DESCRIPTION, THUMBNAIL_URL, IS_LIVE, IS_VISIBLE, VIEW_COUNT, STARTED_AT, ENDED_AT, TOURNAMENT_ID)
         OUTPUT INSERTED.STREAM_ID AS streamId
         VALUES (@userId, @title, @game, @description, @thumb, @isLive, 1, @views, @startedAt, @endedAt, @tournamentId)`, {
-        userId: ids[owner], title, game, description, thumb: `${BANNER_DIR}/${thumb}`, isLive, views,
+        userId: ids[owner], title, game, description, thumb: `${ASSET_ORIGIN}${BANNER_DIR}/${thumb}`, isLive, views,
         startedAt: hoursAgo(startedAgo), endedAt: endedAgo == null ? null : hoursAgo(endedAgo),
         tournamentId: tournamentKey ? tournaments[tournamentKey].id : null,
       });

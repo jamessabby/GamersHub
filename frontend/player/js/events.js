@@ -42,7 +42,7 @@
 
     return `<div class="event-row" data-category="${category}">
       <div class="event-row-thumb">
-        <img src="../assets/img/event-placeholder.png" alt="${ev.title}" onerror="this.style.display='none'">
+        <img src="../assets/img/event-placeholder.svg" alt="${ev.title}" onerror="this.style.display='none'">
       </div>
       <div class="event-row-body">
         <p class="event-row-title">${ev.title}</p>
