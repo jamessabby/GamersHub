@@ -28,7 +28,7 @@
 .sch-eyebrow {
   margin: 0 0 8px;
   color: rgba(167, 139, 250, 0.72);
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -38,7 +38,7 @@
 .sch-title {
   margin: 0;
   color: #f5f3ff;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: clamp(2rem, 3vw, 2.85rem);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -62,7 +62,7 @@
   border-radius: 999px;
   background: rgba(124, 58, 237, 0.08);
   color: #f5f3ff;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -114,7 +114,7 @@
     rgba(124, 58, 237, 0.14);
   border: 1px solid rgba(167, 139, 250, 0.24);
   color: #ddd6fe;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -124,7 +124,7 @@
 .sch-empty-title {
   margin: 0;
   color: #f5f3ff;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
 }
@@ -211,7 +211,7 @@
     ),
     linear-gradient(135deg, rgba(91, 33, 182, 0.5), rgba(30, 27, 75, 0.8));
   color: #f5f3ff;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -229,7 +229,7 @@
   display: block;
   margin-bottom: 8px;
   color: rgba(167, 139, 250, 0.76);
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -239,7 +239,7 @@
 .sch-team-name {
   display: block;
   color: #f8f7ff;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.2;
@@ -270,7 +270,7 @@
   border-radius: 999px;
   background: rgba(124, 58, 237, 0.14);
   color: #c4b5fd;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -279,7 +279,7 @@
 
 .sch-match-time {
   color: #f8f7ff;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.55rem;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -297,7 +297,7 @@
   gap: 6px;
   padding: 6px 10px;
   border-radius: 999px;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;

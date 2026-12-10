@@ -50,7 +50,7 @@ body {
 
 .console-brand-copy strong {
   display: block;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.1rem;
 }
 
@@ -147,7 +147,7 @@ body {
 
 .console-topbar h1 {
   margin: 0;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -202,7 +202,7 @@ body {
   margin-top: 10px;
   font-size: 2.2rem;
   font-weight: 800;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   letter-spacing: -0.02em;
 }
 
@@ -409,7 +409,7 @@ body {
 }
 
 .console-role-row strong {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.1rem;
 }
 
@@ -595,7 +595,7 @@ body {
 .editor-panel-toggle h3 {
   margin: 0;
   font-size: 0.98rem;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   color: #e2e8f0;
 }
 
@@ -850,7 +850,7 @@ body {
   font-size: 1.6rem;
   font-weight: 700;
   color: #e2e8ff;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   line-height: 1.1;
 }
 
@@ -1047,7 +1047,7 @@ body {
 .rpt-stat-value {
   font-size: 2.4rem;
   font-weight: 800;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   color: #f1f5f9;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -1228,7 +1228,7 @@ body {
 
 .lcm-title {
   margin: 0 0 8px;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   color: #f1f5f9;

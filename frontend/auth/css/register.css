@@ -166,7 +166,7 @@ body::after {
 .hero-text.animating { animation: fadeInUp 0.4s ease; }
 
 .hero-tagline {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Chakra Petch', sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: #fff;
@@ -322,7 +322,7 @@ body::after {
 }
 
 .card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Chakra Petch', sans-serif;
   font-size: 21px;
   font-weight: 700;
   color: #f1f0ff;
@@ -410,7 +410,7 @@ body::after {
   letter-spacing: 0.1em;
   color: rgba(167,139,250,0.65);
   text-transform: uppercase;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Chakra Petch', sans-serif;
 }
 
 .input-wrap { position: relative; }
@@ -482,7 +482,7 @@ body::after {
   color: #fff;
   font-size: 14px;
   font-weight: 600;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Chakra Petch', sans-serif;
   letter-spacing: 0.03em;
   cursor: pointer;
   display: flex;

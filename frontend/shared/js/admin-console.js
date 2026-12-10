@@ -2160,7 +2160,7 @@
       <!-- Reject modal (hidden) -->
       <div id="rejectModal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;">
         <div style="background:#1a1730;border:1px solid rgba(139,92,246,0.25);border-radius:16px;padding:28px 32px;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
-          <h3 style="margin:0 0 12px;color:#f1f0ff;font-family:Syne,sans-serif;font-size:1.1rem;">Reject Registration</h3>
+          <h3 style="margin:0 0 12px;color:#f1f0ff;font-family:'Chakra Petch',sans-serif;font-size:1.1rem;">Reject Registration</h3>
           <p id="rejectModalLabel" style="margin:0 0 14px;color:#94a3b8;font-size:0.9rem;"></p>
           <textarea id="rejectReason" class="console-input" rows="3" placeholder="Reason for rejection (optional)" style="width:100%;resize:vertical;font-family:inherit;margin-bottom:16px;"></textarea>
           <div style="display:flex;gap:10px;justify-content:flex-end;">

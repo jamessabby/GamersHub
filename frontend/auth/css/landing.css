@@ -179,6 +179,7 @@
 
 /* ── HEADLINE ── */
 .gh-headline {
+  font-family: "Chakra Petch", sans-serif;
   font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -343,4 +344,8 @@
   .gh-subtext {
     font-size: 0.84rem;
   }
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
 }

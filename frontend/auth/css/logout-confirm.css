@@ -174,7 +174,7 @@ body::before {
 }
 
 .lo-card-question {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 15.5px;
   font-weight: 600;
   color: #f1f0ff;
@@ -204,7 +204,7 @@ body::before {
   flex: 1;
   padding: 11px 18px;
   border-radius: 12px;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;

@@ -34,7 +34,7 @@
 .sum-back-link:hover { color: #c4b5fd; }
 
 .sum-title {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 26px;
   font-weight: 800;
   color: #f1f0ff;
@@ -90,7 +90,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: #e2e0ff;
@@ -114,7 +114,7 @@
 }
 
 .sum-table th {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -142,7 +142,7 @@
 .sum-rank-col {
   width: 40px;
   text-align: center !important;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-weight: 700;
 }
 
@@ -211,7 +211,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: #e2e0ff;

@@ -85,7 +85,7 @@ body::after {
 }
 
 .nav-brand-text {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: #c4b5fd;
@@ -161,7 +161,7 @@ body::after {
 }
 
 .card-title {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 24px;
   font-weight: 700;
   color: #f1f0ff;
@@ -187,7 +187,7 @@ body::after {
 
 /* ── SECTION LABELS ── */
 .section-label {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: rgba(167, 139, 250, 0.9);
@@ -216,7 +216,7 @@ body::after {
   letter-spacing: 0.1em;
   color: rgba(167, 139, 250, 0.7);
   text-transform: uppercase;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   display: block;
   margin-bottom: 8px;
 }
@@ -405,7 +405,7 @@ select.input-field option {
   color: #fff;
   font-size: 15px;
   font-weight: 600;
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   letter-spacing: 0.03em;
   cursor: pointer;
   display: flex;
@@ -470,7 +470,7 @@ select.input-field option {
 }
 
 .success-title {
-  font-family: "Syne", sans-serif;
+  font-family: "Chakra Petch", sans-serif;
   font-size: 22px;
   font-weight: 700;
   color: #f1f0ff;
@@ -519,7 +519,7 @@ select.input-field option {
   color: #fff;
   font-size: 15px;
   font-weight: 700;
-  font-family: "Syne", "DM Sans", sans-serif;
+  font-family: "Chakra Petch", "DM Sans", sans-serif;
   text-decoration: none;
   cursor: pointer;
   letter-spacing: 0.02em;
