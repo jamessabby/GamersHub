@@ -34,21 +34,32 @@
     return `${datePart} · ${timePart}`;
   }
 
+  // Event text comes from admin input, so it is escaped before going into innerHTML.
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function buildEventRow(ev) {
-    const category = (ev.category || "").toLowerCase();
+    const category = escapeHtml((ev.category || "").toLowerCase());
     const dateLabel = formatEventDate(ev.eventDate, ev.eventTime);
-    const venue = ev.venue ? `📍 ${ev.venue}` : "";
+    const venue = ev.venue ? `📍 ${escapeHtml(ev.venue)}` : "";
     const meta = [dateLabel, venue].filter(Boolean).join("  ·  ");
+    const title = escapeHtml(ev.title);
 
     return `<div class="event-row" data-category="${category}">
       <div class="event-row-thumb">
-        <img src="../assets/img/event-placeholder.svg" alt="${ev.title}" onerror="this.style.display='none'">
+        <img src="../assets/img/event-placeholder.svg" alt="${title}" onerror="this.style.display='none'">
       </div>
       <div class="event-row-body">
-        <p class="event-row-title">${ev.title}</p>
-        ${ev.description ? `<p class="event-row-desc">${ev.description}</p>` : ""}
+        <p class="event-row-title">${title}</p>
+        ${ev.description ? `<p class="event-row-desc">${escapeHtml(ev.description)}</p>` : ""}
         ${meta ? `<p class="event-row-meta">${meta}</p>` : ""}
-        ${ev.category ? `<span class="event-row-org">${ev.category}</span>` : ""}
+        ${ev.category ? `<span class="event-row-org">${escapeHtml(ev.category)}</span>` : ""}
       </div>
     </div>`;
   }

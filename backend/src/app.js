@@ -3,6 +3,8 @@ require("dotenv").config({ path: path.resolve(__dirname, "..", ".env"), override
 
 const express = require("express");
 const app = express();
+// Render sits behind one proxy; without this every visitor shares the proxy IP and the rate limits.
+app.set("trust proxy", 1);
 // Hosts such as Render assign the port through the environment.
 const port = Number(process.env.PORT) || 3000;
 
